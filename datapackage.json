@@ -1,0 +1,328 @@
+{
+  "name": "us-trade-by-country",
+  "title": "US Goods Trade by Country: Monthly Imports, Exports and Balance since 1985",
+  "description": "How much the United States buys from and sells to every country, each month since January 1985. Taiwan and Vietnam have caught up with China: from January to October 2026 the US imported about $250 billion of goods from each, while China's share of US imports fell from 22% in 2017 to 8%. Mexico is now the biggest supplier, at 17%. From the US Census Bureau, updated monthly.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "US trade",
+    "US imports by country",
+    "US exports by country",
+    "trade deficit",
+    "trade balance",
+    "tariffs",
+    "China trade",
+    "Mexico trade",
+    "Taiwan",
+    "Vietnam",
+    "Census Bureau",
+    "FT-900",
+    "goods trade",
+    "trade partners"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Work of the US federal government (US Census Bureau): public domain in the United States",
+      "path": "https://www.census.gov/about/policies/open-gov/open-data.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Census Bureau, Foreign Trade Division, U.S. Trade in Goods by Country (country.xlsx)",
+      "path": "https://www.census.gov/foreign-trade/balance/country.xlsx",
+      "version": "data to 2026-10; sha256 1f5a6080dd4646a8816b6da3d68b5a53a056e6a17dfd29c2013bc492852c1782"
+    },
+    {
+      "title": "US Census Bureau, Trade in Goods with all countries (landing page and notes)",
+      "path": "https://www.census.gov/foreign-trade/balance/index.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 100,
+    "gate": {
+      "resources": {
+        "monthly": {
+          "key": [
+            "date",
+            "country_code"
+          ],
+          "dateField": "date",
+          "minRows": 100000
+        },
+        "annual": {
+          "key": [
+            "year",
+            "country_code"
+          ]
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "monthly",
+      "path": "data/monthly.csv",
+      "title": "US goods trade with each country, one row per country and month",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date",
+          "country_code"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "yearmonth",
+            "description": "Month (YYYY-MM)."
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Census Schedule C country code (four digits)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory, as Census names it."
+          },
+          {
+            "name": "imports",
+            "type": "number",
+            "description": "US general imports of goods, customs value, millions of US dollars, not seasonally adjusted (Census basis)."
+          },
+          {
+            "name": "exports",
+            "type": "number",
+            "description": "US exports of goods, free alongside ship (f.a.s.) value, millions of US dollars, not seasonally adjusted (Census basis)."
+          },
+          {
+            "name": "balance",
+            "type": "number",
+            "description": "Exports minus imports, millions of US dollars; negative is a US deficit."
+          }
+        ]
+      }
+    },
+    {
+      "name": "annual",
+      "path": "data/annual.csv",
+      "title": "US goods trade with each country, one row per country and year (current year to date)",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "country_code"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "months",
+            "type": "integer",
+            "description": "Months the row covers: 12, or fewer for the current year to date."
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Census Schedule C country code (four digits)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory, as Census names it."
+          },
+          {
+            "name": "imports",
+            "type": "number",
+            "description": "US general imports of goods, customs value, millions of US dollars, not seasonally adjusted (Census basis)."
+          },
+          {
+            "name": "exports",
+            "type": "number",
+            "description": "US exports of goods, free alongside ship (f.a.s.) value, millions of US dollars, not seasonally adjusted (Census basis)."
+          },
+          {
+            "name": "balance",
+            "type": "number",
+            "description": "Exports minus imports, millions of US dollars; negative is a US deficit."
+          }
+        ]
+      }
+    },
+    {
+      "name": "groups-monthly",
+      "path": "data/groups-monthly.csv",
+      "title": "US goods trade with the world, regions and trade blocs, monthly",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date",
+          "group_code"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "yearmonth",
+            "description": "Month (YYYY-MM)."
+          },
+          {
+            "name": "group_code",
+            "type": "string",
+            "description": "Census code for the grouping (four digits)."
+          },
+          {
+            "name": "group",
+            "type": "string",
+            "description": "Census grouping: world (seasonally adjusted and not), regions, trade agreements (EU, USMCA, CAFTA-DR) and Advanced Technology Products. The 'World, Seasonally Adjusted' row is seasonally adjusted; all others are not."
+          },
+          {
+            "name": "imports",
+            "type": "number",
+            "description": "US general imports of goods, customs value, millions of US dollars, not seasonally adjusted (Census basis)."
+          },
+          {
+            "name": "exports",
+            "type": "number",
+            "description": "US exports of goods, free alongside ship (f.a.s.) value, millions of US dollars, not seasonally adjusted (Census basis)."
+          },
+          {
+            "name": "balance",
+            "type": "number",
+            "description": "Exports minus imports, millions of US dollars; negative is a US deficit."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "import-shares",
+      "title": "China's share of US goods imports fell from 22% in 2017 to 8% in 2026, level with Taiwan and Vietnam",
+      "description": "Share of US goods imports from each of the five biggest suppliers in 2026, by year since 1995 (2026: January to October).",
+      "resources": [
+        "annual"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.imports)",
+            "as": "imp"
+          },
+          {
+            "calculate": "toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "sum",
+                "field": "imp",
+                "as": "total"
+              }
+            ],
+            "groupby": [
+              "yr"
+            ]
+          },
+          {
+            "calculate": "100*datum.imp/datum.total",
+            "as": "share"
+          },
+          {
+            "filter": "datum.yr >= 1995"
+          },
+          {
+            "filter": {
+              "field": "country",
+              "oneOf": [
+                "China",
+                "Mexico",
+                "Canada",
+                "Taiwan",
+                "Vietnam"
+              ]
+            }
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                1995,
+                2026
+              ]
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 8
+            }
+          },
+          "y": {
+            "field": "share",
+            "type": "quantitative",
+            "axis": {
+              "title": "Share of US goods imports (%)"
+            }
+          },
+          "color": {
+            "field": "country",
+            "type": "nominal",
+            "title": null,
+            "sort": [
+              "Mexico",
+              "China",
+              "Taiwan",
+              "Vietnam",
+              "Canada"
+            ]
+          },
+          "tooltip": [
+            {
+              "field": "country",
+              "type": "nominal",
+              "title": "Country"
+            },
+            {
+              "field": "yr",
+              "type": "quantitative",
+              "format": "d",
+              "title": "Year"
+            },
+            {
+              "field": "share",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "Share of imports (%)"
+            },
+            {
+              "field": "imp",
+              "type": "quantitative",
+              "format": ",.0f",
+              "title": "Imports ($ million)"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
