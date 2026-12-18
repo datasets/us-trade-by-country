@@ -1,7 +1,7 @@
 {
   "name": "us-trade-by-country",
   "title": "US Goods Trade by Country: Monthly Imports, Exports and Balance since 1985",
-  "description": "How much the United States buys from and sells to every country, each month since January 1985. Taiwan and Vietnam have caught up with China: from January to October 2026 the US imported about $250 billion of goods from each, while China's share of US imports fell from 22% in 2017 to 8%. Mexico is now the biggest supplier, at 17%. From the US Census Bureau, updated monthly.",
+  "description": "Taiwan and Vietnam have caught up with China: from January to October 2026 the US imported about $250 billion of goods from each, while China's share of US imports fell from 22% in 2017 to 8%. Mexico is now the biggest supplier, at 17%. US imports, exports and trade balance with every country, each month since January 1985, from the US Census Bureau. Updated monthly.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
