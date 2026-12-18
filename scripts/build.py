@@ -32,7 +32,7 @@ WORLD_NSA = "0015"
 def fetch(path=None):
     if path:
         return Path(path).read_bytes()
-    req = urllib.request.Request(URL, headers={"User-Agent": "datasets-core-refresh (+https://github.com/datasets/us-trade-by-country)"})
+    req = urllib.request.Request(URL, headers={"User-Agent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)"})
     with urllib.request.urlopen(req, timeout=120) as r:
         return r.read()
 
