@@ -183,7 +183,7 @@
           {
             "name": "group",
             "type": "string",
-            "description": "Census grouping: world (seasonally adjusted and not), regions, trade agreements (EU, USMCA, CAFTA-DR) and Advanced Technology Products. The 'World, Seasonally Adjusted' row is seasonally adjusted; all others are not."
+            "description": "Census grouping: world (seasonally adjusted and not), regions, trade agreements (EU, NAFTA/USMCA, CAFTA-DR) and Advanced Technology Products, a product category. Groupings overlap. 'World, Seasonally Adjusted' is seasonally adjusted, all others not; the NAFTA and USMCA '(Consump)' rows are imports for consumption, all others general imports."
           },
           {
             "name": "imports",
