@@ -1,4 +1,4 @@
-The United States now buys as much from Taiwan, and almost as much from Vietnam, as it does from China. From January to October 2026 it imported about $250 billion of goods from each. In 2017 China supplied 22% of US goods imports; in 2026 it supplied 8%. This dataset gives US imports, exports and the trade balance with every country, each month since January 1985, from the US Census Bureau.
+The United States now buys as much from Taiwan, and almost as much from Vietnam, as it does from China. From January to October 2026 it imported about $250 billion of goods from each. In 2017 China supplied 22% of US goods imports; in 2026 it supplied 8%. This dataset gives US imports, exports and the trade balance by country, each month since January 1985 (the 76 main partners until 1991, every country from 1992), from the US Census Bureau.
 
 ## What stands out
 
